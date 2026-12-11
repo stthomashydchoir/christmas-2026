@@ -12,42 +12,43 @@ window.PROGRAM = {
   date: "Sunday, 20 December 2026",
   time: "6:30 PM",
   venue: "", // leave empty to hide
+  backInvite: "Fellowship Dinner", // shows "Please join us for the …" on the back cover; empty hides it
   verse: {
     text: "Through the tender mercy of our God; whereby the dayspring from on high hath visited us.",
     ref: "Luke 1:78",
   },
 
-  // `ref` links an item to its pages in the book (lyrics, liturgy, street play).
+  // `ref` links an item to its pages in the book (lyrics, liturgy, street play). `by` is optional.
+  // Up to 12 items fit on one page; longer lists are split across two pages.
   order: [
-    { item: "Silent Procession", by: "Choir" },
-    { item: "Opening Hymn – Vishwasikale Va!", by: "Choir", ref: "openingHymn" },
-    { item: "Kauma – The Adoration", by: "Clergy", ref: "kauma" },
-    { item: "Carol 1", by: "Choir", ref: "carol1" },
-    { item: "Opening Prayer", by: "Parish Vice-President" },
-    { item: "Welcome Address", by: "Parish Secretary" },
-    { item: "1st Bible Reading", by: "Sunday School" },
-    { item: "Carol 2", by: "Choir", ref: "carol2" },
-    { item: "Carol 3", by: "Choir", ref: "carol3" },
-    { item: "Presidential Address", by: "Parish President" },
-    { item: "2nd Bible Reading", by: "Sevika Sangham" },
-    { item: "Programme", by: "Sevika Sangham" },
-    { item: "Carol 4", by: "Choir", ref: "carol4" },
-    { item: "Carol 5", by: "Choir", ref: "carol5" },
-    { item: "Programme", by: "Senior Citizens" },
-    { item: "3rd Bible Reading", by: "Edavaka Mission" },
-    { item: "Programme", by: "Yuvajana Sakhyam" },
-    { item: "Christmas Message", by: "Chief Guest" },
-    { item: "Carol 6", by: "Choir", ref: "carol6" },
-    { item: "Offertory", by: "Choir" },
-    { item: "Programme – Street Play", by: "Sunday School", ref: "streetPlay" },
-    { item: "Carol 7", by: "Choir", ref: "carol7" },
-    { item: "Carol 8", by: "Choir", ref: "carol8" },
+    { item: "Silent Procession", by: "Choir and Clergy" },
+    { item: "Opening Hymn – Vishwasikale Va!", ref: "openingHymn" },
+    { item: "Kauma – The Adoration", ref: "kauma" },
+    { item: "Opening Prayer", by: "Mr. Abraham Pappy (Vice President)" },
+    { item: "Carol – Gloria in D major", ref: "carol1" },
+    { item: "Welcome Address", by: "Mr. Gijo Mathew (Parish Secretary)" },
+    { item: "1st Bible Reading – Isaiah 11:1-5", by: "Edavaka Mission" },
+    { item: "Carol – Rakshayin Kayoppu", ref: "carol2" },
+    { item: "Carol – Vellicheru muthukal minnum", ref: "carol3" },
+    { item: "Presidential Address", by: "Rev. Dr. T. Johnson (Parish President)" },
+    { item: "2nd Bible Reading – John 1:1-5", by: "Vincy Shaji" },
+    { item: "Sevika Sangham Song – Pulkootil Pookaalam" },
+    { item: "Senior Citizens Song – Shanta Rathri Sundara Rathri" },
+    { item: "3rd Bible Reading – Luke 2:10-14", by: "Sneha Johnson" },
+    { item: "Carol – Thaarangal Nirayaayi", ref: "carol4" },
+    { item: "Carol – Carol of the Bells", ref: "carol5" },
+    { item: "Street Play", by: "Sunday School", ref: "streetPlay" },
+    { item: "Christmas Message", by: "Rev. Fr. Cyril Varghese (Vicar, St. Mary's Orthodox Syrian Church)" },
+    { item: "Carol – Divi Nundi Bhuviki (Telugu)", ref: "carol6" },
+    { item: "Offertory – Kraisthavare Vandanaykunarin", ref: "offertory" },
+    { item: "Young Families Song – Masiha aaya hai" },
+    { item: "Carol – Rakillikal kooki melle", ref: "carol7" },
+    { item: "Carol – O thou that tellest", ref: "carol8" },
     { item: "Santa Claus", by: "D2D Carol Team" },
-    { item: "Vote of Thanks", by: "Choir Master" },
+    { item: "Vote of Thanks", by: "Mr. Joel Varghese Jacob (Choir Master)" },
     { item: "Silent Night", by: "Choir", ref: "silentNight" },
-    { item: "Prayer & Benediction – Achen", by: "Clergy" },
+    { item: "Prayer and Benediction", by: "Clergy" },
     { item: "Christmas Wish – Feliz Navidad", by: "Choir", ref: "felizNavidad" },
-    { item: "Fellowship Dinner", by: "Executive Committee" },
   ],
 
   // P = Priest, C = Congregation. Each inner array is one page.
@@ -84,14 +85,238 @@ window.PROGRAM = {
 
   lyrics: {
     openingHymn: { title: "Vishwasikale Va!", lyrics: "" },
-    carol1: { title: "", lyrics: "" },
-    carol2: { title: "", lyrics: "" },
-    carol3: { title: "", lyrics: "" },
-    carol4: { title: "", lyrics: "" },
-    carol5: { title: "", lyrics: "" },
-    carol6: { title: "", lyrics: "" },
-    carol7: { title: "", lyrics: "" },
-    carol8: { title: "", lyrics: "" },
+    carol1: {
+      title: "",
+      lyrics: `
+Gloria, Gloria
+Gloria, Gloria
+In excelsis Deo
+In excelsis Deo
+Gloria, Gloria
+Gloria, Gloria,
+In excelsis Deo
+Gloria, Gloria in excelsis Deo
+Gloria in excelsis
+Gloria in excelsis Deo
+Gloria in excelsis Deo
+In excelsis (In excelsis)
+
+Gloria in excelsis Deo!`,
+    },
+    carol2: {
+      title: "",
+      lyrics: `
+Paaduvaanaayi pa da pa da pa ma ga ri
+Paaduvaanaayi, ullham thingunney
+Sthothraswarangal than paathe arpikuvan
+Naavil gaanangalaal Sthuthikal cholleeduvan
+Lokathin jwaalayaaya Komalaroopathinaayi
+Snehathi moorthibhaavam ayavathaarathinaayi
+Rakshayin Kayoppinaayi, Naadha Ninakku sthuthi
+
+Paaduvaanaayi pa da pa da pa ma ga ri
+Paaduvaanaayi, ullham thingunney
+Sthothraswarangal than paathe arpikuvan
+Naavil gaanangalaal Sthuthikal cholleeduvan
+Neethikaayi kopagniyaayi
+Erinja menikaayi
+Vaanam vittirangi vanna Nisthulya snehathinaayi
+Rakshayin Kayoppinaayi, Naadha Ninakku sthuthi`,
+    },
+    carol3: {
+      title: "",
+      lyrics: `
+Velli Cherumuthukal Minnum
+Maanathoru Pon Thaaram
+Raajar Thirumedayilaake
+Albhuthamoru Kaazhchayathaai ×2
+
+Evido Evido
+Rajavin Jananam
+Adayaalam Thaaram
+Chollum Thirujananam
+
+Vinnil Van Dhoothaganam
+Idayarkkoru Vaarthayumaai
+Ningalkkoru Rakshakan Ee
+Pulkkoottil Jaathanaai ×2
+
+Pokaam Pokaam
+Bethalahemil
+Pulkkoottil Urangum
+Rajave Kaanaan
+
+---
+Vaagdhatham Niravaayi
+Dhaveedhin Vamshajanaai
+Lokathin Rakshakaninnee
+Kanyakayil Uruvaayi ×2
+
+Cheraam Cheraam
+Aniyaniyaayi
+Lokathin Raajaave
+Onnaai Varavelkkaam`,
+    },
+    carol4: {
+      title: "",
+      lyrics: `
+Thaarangal Niranirayaai, Dhoothaganam Paadukayaai
+Malokar Kandoru Swapnam Poorthiyaai
+Vedhangal Chollum Mishihaa Jaathanaai
+
+Odi Aattidayar Paattumaai
+Vannu Chaareyonnu Ninnidaan
+Kaanaan Moovaraam Raajaakkal
+Vannu Ponnum Moorumaai ×2
+
+Hallelooyyaa …
+
+Vedham Chollum Sneham Nalkaan
+Mannil Pirannu Dhevan ×2
+
+Aarthidaam Aadidaam
+Paadidaam Ee Dhinam
+Nalkidaam Chernnidaam
+Poyidaam Avanaai
+Devan Vannithaa Ini Avanaai Paadidaam
+Onnaai Chernnidaam Iniyennum Orumayaay ×2
+
+---
+Aarkkum Chollaan Enthum Parayaan
+Bhoovil Pirannu Dhevan ×2
+
+Theerthidaam Bhoomiyil
+Swarggamaam Naadhavum
+Karuthalin Karmmavum
+Jeevithe Kaattuvaan
+Chollaam Naavinaal Uyirekum Karthanaay
+Hrudhayam Nalkidaam Jeevitha Gaadhayumaay`,
+    },
+    carol5: {
+      title: "",
+      lyrics: `
+Hark! How the bells
+Sweet silver bells
+All seem to say, "Throw cares away."
+Christmas is here bringing good cheer,
+To young and old, meek and the bold
+Ding, dong, ding, dong, that is their song,
+With joyful ring, all carolling.
+
+One seems to hear words of good cheer
+From ev'rywhere, filling the air.
+Oh, how they pound, raising the sound,
+O'er hill and dale, telling their tale
+Gaily they ring while people sing
+Songs of good cheer. Christmas is here!
+
+Merry, Merry, Merry
+Merry Christmas
+Merry, Merry, Merry
+Merry Christmas
+On, on they send, on without end,
+Their joyful tone to ev'ry home
+
+Ding dong Ding dong`,
+    },
+    carol6: {
+      title: "",
+      lyrics: `
+Divi Nundi Bhuviki Raaraajugaa
+Bethlehemu Puramuku Ethenchenu (2)
+Graamamanthaa Chirunavvulolike
+Pattanamanthaa Panduga Chese (2)
+Sarva Lokamu Sambaramaaye (2)
+Aascharyakarudu Hallelooya
+Aalochanakartha Hallelooya
+Balamaina Devudu Hallelooya
+Nithyudagu Thandri Hallelooya
+Samaadhaanakartha Hallelooya
+
+---
+Gollalu Gnaanulu Paravashulai
+Bangaaram Saambraani Bolamunu (2)
+Saashtaangapadi Thama Hrudayamulan
+Prabhuvuku Kaanukalarpinchiri
+Manamu Koodaa Aarpinchedam
+Prabhuvu Naamamu Gahanaparichedam
+Manamu Koodaa Saashtaangapaduchu
+Paravashinchuchu Paadedamu ||Aascharyakarudu||
+
+Paapamu Shaapamu Baapaganu
+Vedhana Shodhana Theerchaganu (2)
+Parishuddhudu Janminchenani
+Ihamuna Paramuna Koniyaadedamu
+Manamu Koodaa Koniyaadedam
+Prabhuvu Naamamu Ghanaparachedam
+Manamu Koodaa Hosannayanuchu
+Karamuletthi Paadedamu ||Aascharyakarudu|| ||Graamamanthaa||`,
+    },
+    carol7: {
+      title: "",
+      lyrics: `
+Rakkilikal Kooki Melle
+Modhaganamuyarthunnu
+Vaanamathil Tharakalil
+Kaalchilamboli Kelkkunnu
+Rakilikal Kooki Melle
+Modha Ganamuyarthunnu
+Jaathan Cheithoru Daiva Rajane
+Vazhthipaadunnu
+Ha Paadunnu
+Ha Paadunnu
+
+---
+Yerushalemin Adhipanayon
+Kurishilavan Baliyanachu
+Lokathinnude Paapangale Neekki ×2
+Lokeshan Jaathanaai
+Ee Loka Jaathanaai
+Pulkoottil Jathanaai ×2
+
+Swarlokathin Raajanayon
+Meri Suthanayi Janichu
+Ezhakalil Paapangale Neekki ×2
+Lokheshan Jaathanaai
+Ee Loka Jaathanaai
+Pulkoottil Jathanaai ×2`,
+    },
+    carol8: {
+      title: "",
+      lyrics: `
+O thou that tellest good tidings to Zion
+Get thee up into the high mountain
+O thou that tellest good tidings to Zion
+Get thee up into the high mountain
+Get thee up into the high mountain
+O thou that tellest good tidings to Jerusalem
+Lift up, thy voice, with strength
+Lift it up, be not afraid
+Say unto the cities of Judah
+Say unto the cities of Judah
+Behold your God
+Behold your God
+Say unto the cities of Judah
+Behold your God
+Behold your God
+Behold your God
+---
+O thou that tellest good tidings to Zion
+Arise, shine, for thy light is come
+Arise, arise
+Arise, shine, for thy light is come
+And the glory of the Lord
+The glory of the Lord
+Is risen, Is risen
+Upon thee Is risen
+Is risen upon thee
+The glory
+The glory
+The glory of the Lord
+Is risen upon thee`,
+    },
+    offertory: { title: "", lyrics: "" },
+    felizNavidad: { title: "", lyrics: "" },
     silentNight: {
       title: "Silent Night",
       lyrics: `
@@ -116,27 +341,50 @@ With the dawn of redeeming grace,
 Jesus, Lord, at Thy birth,
 Jesus, Lord, at Thy birth.`,
     },
-    felizNavidad: { title: "Feliz Navidad", lyrics: "" },
   },
 
-  // Credits pages near the end of the book. Add, remove or rename freely.
-  choir: {
-    title: "The Choir",
-    voices: [
-      { part: "Soprano", names: ["Anie", "Priya Johnson", "Josna", "Josmi", "Reanna", "Liana", "Preethi", "Shruthi", "Mercy", "Hima", "Johana", "Miriam"] },
-      { part: "Alto", names: ["Simmy", "Suma", "Susan"] },
-      { part: "Tenor", names: ["Reny", "Ashly", "Abner", "Joel Philip"] },
-      { part: "Bass", names: ["Adersh", "Nigel", "Fen Ninan", "Joel Jacob", "Nathan", "Rishon", "Reji", "Allen", "Alexis"] },
-    ],
-    rolesTitle: "Music & Leadership",
-    roles: [
-      { role: "Choir Master", names: ["Joel Jacob"] },
-      { role: "Conductors", names: ["Ashley", "Nigel"] },
-      { role: "Orchestration", names: ["Alexis"] },
-      { role: "Keyboard", names: ["Alexis", "Nathan"] },
-      { role: "Violin", names: ["Liana"] },
-      { role: "Guitar", names: ["Fen Ninan"] },
-      { role: "Bass Guitar", names: ["Nigel"] },
+  // Shown on the Credits page (header button), not in the book. Add, remove or rename freely.
+  credits: {
+    // Put the photo in assets/ (e.g. assets/choir.jpg) and set its path here. Empty shows a placeholder.
+    photo: "",
+    photoCaption: "St. Thomas Mar Thoma Church Choir",
+    sections: [
+      {
+        title: "Choir",
+        groups: [
+          { role: "Choir Master", names: ["Joel Jacob"] },
+          { role: "Asst. Choir Master", names: ["Fen Ninan"] },
+          { role: "Choir Secretary", names: ["Aaron Abraham"] },
+          { role: "Choir Treasurer", names: ["Shorne Mathew"] },
+          { role: "Conductors", names: ["Ashley", "Nigel", "Johnson"] },
+          { role: "Soprano Solo", names: ["Preethi Anna Baby"] },
+          { role: "Soprano", names: ["Anie", "Priya Johnson", "Josna", "Josmi", "Reanna", "Liana", "Preethi", "Shruthi", "Mercy", "Hima", "Johana", "Miriam"] },
+          { role: "Alto", names: ["Simmy", "Suma", "Susan"] },
+          { role: "Tenor", names: ["Reny", "Ashly", "Abner", "Joel Philip"] },
+          { role: "Bass", names: ["Adersh", "Nigel", "Fen Ninan", "Joel Jacob", "Nathan", "Rishon", "Reji", "Allen", "Alexis"] },
+        ],
+      },
+      {
+        title: "Instruments",
+        groups: [
+          { role: "Orchestration", names: ["Alexis Jacob"] },
+          { role: "Keyboard", names: ["Alexis", "Nathan"] },
+          { role: "Violin", names: ["Liana"] },
+          { role: "Guitars", names: ["Fen Ninan", "Nigel"] },
+        ],
+      },
+      {
+        title: "Media",
+        groups: [
+          { role: "Audio, Video and Live", names: ["Shaji and Family"] },
+          { role: "Sound", names: ["Billy (Grace Audio)"] },
+          { role: "Website & Design", names: ["Joel Mathew Philip", "Sasha"] },
+        ],
+      },
+      {
+        title: "Compering",
+        groups: [{ role: "", names: ["John Abraham", "Anjili", "Neha"] }],
+      },
     ],
   },
 

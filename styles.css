@@ -112,26 +112,6 @@ body {
   color: var(--gold-soft);
 }
 
-.header-cta {
-  flex: none;
-  padding: 0.55rem 1.1rem;
-  border: 1px solid rgba(243, 199, 107, 0.7);
-  border-radius: 999px;
-  background: rgba(243, 199, 107, 0.12);
-  color: var(--gold-soft);
-  font-family: var(--head);
-  font-weight: 700;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.header-cta:hover,
-.header-cta:focus-visible {
-  background: rgba(243, 199, 107, 0.28);
-}
-
 @media (max-width: 480px) {
   .site-header {
     --header-h: 3.75rem;
@@ -150,11 +130,6 @@ body {
 
   .brand-place {
     font-size: 0.6rem;
-  }
-
-  .header-cta {
-    padding: 0.5rem 0.8rem;
-    font-size: 0.68rem;
   }
 }
 
@@ -311,17 +286,6 @@ button.btn {
   gap: 0.8rem;
 }
 
-.btn-ghost {
-  color: var(--gold-soft);
-  border: 1px solid rgba(255, 231, 168, 0.7);
-  background: rgba(20, 26, 68, 0.35);
-}
-
-.btn-ghost:hover,
-.btn-ghost:focus-visible {
-  background: rgba(255, 231, 168, 0.15);
-}
-
 .btn-gold {
   color: var(--night);
   background: linear-gradient(135deg, var(--gold-soft), var(--gold) 50%, var(--sunset));
@@ -379,13 +343,13 @@ button.btn {
 }
 
 .book-open {
-  font-size: 1rem;
-  padding: 0.85rem 1.6rem;
+  font-size: 0.82rem;
+  padding: 0.75rem 1.2rem;
 }
 
 .book-stage {
   width: min(100%, 1500px);
-  height: calc(100svh - 10.5rem);
+  height: calc(100svh - 9.8rem);
   min-height: 420px;
 }
 
@@ -597,11 +561,12 @@ body.reading .reader-close {
   background: linear-gradient(to right, transparent, #c99840, transparent);
 }
 
-/* Order of service: a timeline, colour-coded by kind of item. */
+/* Order of service: a numbered timeline. app.js sets --order-scale so it fits on its pages. */
 
 .order {
   --dot: linear-gradient(135deg, var(--plum), #2e2a6e);
   position: relative;
+  font-size: calc(var(--order-scale, 1) * 1em);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -647,23 +612,20 @@ body.reading .reader-close {
   font-size: 0.7em;
 }
 
-.k-music { --dot: linear-gradient(135deg, var(--sunset), var(--ember)); }
-.k-word { --dot: linear-gradient(135deg, #2f6b8f, #1d3f6e); }
-.k-prayer { --dot: linear-gradient(135deg, var(--plum), #2e2a6e); }
-.k-show { --dot: linear-gradient(135deg, #3f8a5a, #22603c); }
-.k-other { --dot: linear-gradient(135deg, #b48a3c, #8a6424); }
-
 .order .it {
   flex: 1;
-  padding: 0.16em 0.5em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.6em;
+  padding: 0.24em 0.5em;
   border-radius: 0.4em;
   font-weight: 600;
   font-size: 0.95em;
 }
 
 .order .it small {
-  display: block;
-  margin-top: 0.05em;
+  margin-left: auto;
   font-weight: 400;
   font-style: italic;
   color: var(--ink-soft);
@@ -682,146 +644,6 @@ body.reading .reader-close {
   padding: 0.35em 0.7em;
   cursor: pointer;
   box-shadow: 0 2px 6px rgba(75, 42, 107, 0.3);
-}
-
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.2em 0.9em;
-  margin: 0 0 0.6em;
-  font-size: 0.68em;
-  color: var(--ink-soft);
-}
-
-.legend span::before {
-  content: "";
-  display: inline-block;
-  width: 0.8em;
-  height: 0.8em;
-  margin-right: 0.35em;
-  vertical-align: -0.08em;
-  border-radius: 50%;
-  background: var(--dot);
-}
-
-/* Contents */
-
-.toc {
-  list-style: none;
-  margin: 0.4em 0 0;
-  padding: 0;
-}
-
-.toc li + li {
-  margin-top: 0.55em;
-}
-
-.toc button {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  gap: 0.8em;
-  padding: 0.55em 0.7em;
-  border: 1px solid rgba(201, 152, 64, 0.55);
-  border-left: 0.3em solid var(--sunset);
-  border-radius: 0.5em;
-  background: rgba(255, 255, 255, 0.55);
-  box-shadow: 0 2px 8px rgba(75, 42, 107, 0.08);
-  color: var(--ink);
-  font: inherit;
-  font-size: 0.95em;
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.toc li:nth-child(5n + 2) button { border-left-color: var(--plum); }
-.toc li:nth-child(5n + 3) button { border-left-color: #3f8a5a; }
-.toc li:nth-child(5n + 4) button { border-left-color: #2f6b8f; }
-.toc li:nth-child(5n + 5) button { border-left-color: var(--ember); }
-
-.toc button * {
-  pointer-events: none;
-}
-
-.toc button:hover,
-.toc button:focus-visible {
-  transform: translateX(0.2em);
-  box-shadow: 0 4px 12px rgba(75, 42, 107, 0.18);
-}
-
-.toc-t {
-  flex: 1;
-}
-
-.toc-t small {
-  display: block;
-  font-weight: 400;
-  font-style: italic;
-  font-size: 0.8em;
-  color: var(--ink-soft);
-}
-
-.toc-dots {
-  display: none;
-}
-
-.toc-n {
-  flex: none;
-  width: 2em;
-  height: 2em;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--plum), var(--night));
-  color: var(--gold-soft);
-  font-family: var(--head);
-  font-weight: 700;
-  font-size: 0.8em;
-}
-
-.pg-contents .page-inner {
-  display: flex;
-  flex-direction: column;
-}
-
-.toc-foot {
-  margin-top: auto;
-  padding-top: 1em;
-  text-align: center;
-}
-
-.toc-foot p {
-  margin: 0;
-}
-
-.toc-theme-label {
-  margin-top: 0.5em !important;
-  font-family: var(--head);
-  font-size: 0.62em;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-
-.toc-theme {
-  font-family: var(--head);
-  font-weight: 700;
-  font-size: 1.25em;
-  letter-spacing: 0.04em;
-  background: linear-gradient(to right, var(--plum), var(--ember));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.toc-when {
-  margin-top: 0.2em !important;
-  font-style: italic;
-  font-size: 0.85em;
-  color: var(--ink-soft);
 }
 
 /* Liturgy */
@@ -890,7 +712,7 @@ body.reading .reader-close {
 
 .lyrics {
   text-align: center;
-  font-size: 0.9em;
+  font-size: calc(var(--lyric-scale, 1) * 0.9em);
   line-height: 1.4;
 }
 
@@ -959,72 +781,6 @@ body.reading .reader-close {
   font-weight: 500;
   font-size: 0.72em;
   color: #b8441d;
-}
-
-/* Credits */
-
-.credits {
-  text-align: center;
-}
-
-.credits section {
-  padding: 0.5em 0.6em 0.55em;
-  border-radius: 0.6em;
-  background: rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(201, 152, 64, 0.5);
-  border-top: 0.25em solid var(--part, var(--sunset));
-}
-
-.credits section:nth-child(4n + 2) { --part: var(--plum); }
-.credits section:nth-child(4n + 3) { --part: #3f8a5a; }
-.credits section:nth-child(4n + 4) { --part: #2f6b8f; }
-
-.credits section + section {
-  margin-top: 0.6em;
-}
-
-.credits h3 {
-  margin: 0 0 0.25em;
-  font-family: var(--head);
-  font-size: 0.78em;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--part, var(--sunset));
-  filter: brightness(0.85);
-}
-
-.credits .names {
-  margin: 0;
-  font-size: 0.92em;
-  line-height: 1.5;
-}
-
-.credits .names span {
-  white-space: nowrap;
-}
-
-.credits .names span:not(:last-child)::after {
-  content: "·";
-  margin-left: 0.3em;
-  color: #c99840;
-  font-weight: 700;
-}
-
-.credits.roles {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.6em;
-}
-
-.credits.roles section {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.credits.roles section:first-child {
-  grid-column: 1 / -1;
 }
 
 /* Blank filler page: a night-sky verse page. */
@@ -1202,6 +958,217 @@ body.reading .reader-close {
   font-family: var(--head);
   color: var(--gold-soft);
   font-size: 1.15em;
+}
+
+/* ---- Header Credits button --------------------------------------------------- */
+
+.header-link {
+  flex: none;
+  min-height: 2.5rem;
+  padding: 0 1.1rem;
+  border: 1px solid rgba(243, 199, 107, 0.6);
+  border-radius: 999px;
+  background: rgba(20, 26, 68, 0.55);
+  color: var(--gold-soft);
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.header-link:hover,
+.header-link:focus-visible {
+  background: var(--gold);
+  color: var(--night);
+}
+
+/* ---- Credits page -------------------------------------------------------------- */
+
+body.credits-open {
+  overflow: hidden;
+}
+
+.credits-view {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(75, 42, 107, 0.75), transparent 60%),
+    var(--night);
+  color: #fff;
+}
+
+.credits-view[hidden] {
+  display: none;
+}
+
+.credits-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: max(0.7rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) 0.7rem max(1rem, env(safe-area-inset-left));
+  background: rgba(20, 26, 68, 0.92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 rgba(243, 199, 107, 0.25);
+}
+
+.credits-bar h1 {
+  margin: 0;
+  font-family: var(--head);
+  font-size: 1.25rem;
+  letter-spacing: 0.12em;
+  color: var(--gold-soft);
+}
+
+.credits-close {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--night);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.credits-body {
+  width: min(100%, 46rem);
+  margin: 0 auto;
+  padding: 1rem max(0.9rem, env(safe-area-inset-left)) max(2rem, env(safe-area-inset-bottom));
+}
+
+.credits-photo {
+  margin: 0.4rem 0.4rem 2.4rem;
+  text-align: center;
+}
+
+.credits-photo img,
+.credits-photo.empty > span {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border: 1px solid rgba(243, 199, 107, 0.45);
+  border-radius: 0.4rem;
+  outline: 1px solid rgba(243, 199, 107, 0.2);
+  outline-offset: 5px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+
+.credits-photo.empty > span {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(243, 199, 107, 0.12), transparent 70%),
+    rgba(255, 255, 255, 0.03);
+  color: rgba(243, 199, 107, 0.7);
+  font-family: var(--head);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.credits-photo figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--gold-soft);
+  font-style: italic;
+}
+
+.credit-group {
+  text-align: center;
+}
+
+.credit-group + .credit-group {
+  margin-top: 2.6rem;
+}
+
+.credit-group h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 1.4rem;
+  font-family: var(--head);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gold-soft);
+}
+
+.credit-group h2::before,
+.credit-group h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(243, 199, 107, 0.7));
+}
+
+.credit-group h2::after {
+  background: linear-gradient(to left, transparent, rgba(243, 199, 107, 0.7));
+}
+
+.credit-list {
+  display: grid;
+  gap: 1.15rem;
+  margin: 0;
+}
+
+.credit-role dt {
+  margin-bottom: 0.3rem;
+  font-family: var(--head);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.credit-role dd {
+  margin: 0;
+}
+
+.credit-role .names {
+  margin: 0 auto;
+  max-width: 30rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #fff;
+}
+
+.credit-role .names span {
+  white-space: nowrap;
+}
+
+.credit-role .names span:not(:last-child)::after {
+  content: "\00b7";
+  margin: 0 0.3em 0 0.55em;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* Wider screens: short roles sit side by side; long name lists keep the full width. */
+@media (min-width: 640px) {
+  .credit-list {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 2rem;
+  }
+
+  .credit-role.wide {
+    grid-column: 1 / -1;
+  }
 }
 
 /* ---- Footer ------------------------------------------------------------------ */

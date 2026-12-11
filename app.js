@@ -2,12 +2,12 @@
   "use strict";
 
   const P = window.PROGRAM;
-  const ORDER_PER_PAGE = 10;
+  // Up to this many items share one page; longer orders split evenly across two.
+  const ORDER_ONE_PAGE = 12;
 
   const esc = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const get = (path) => path.split(".").reduce((o, k) => (o ? o[k] : undefined), P);
-  const chunk = (arr, n) => Array.from({ length: Math.ceil(arr.length / n) }, (_, i) => arr.slice(i * n, i * n + n));
 
   document.querySelectorAll("[data-field]").forEach((el) => {
     el.textContent = get(el.dataset.field) ?? "";
@@ -54,14 +54,12 @@
   // ---- Build page list -------------------------------------------------------
 
   const pages = [];
-  const sections = []; // contents-page entries
   const refPage = {}; // ref -> first page index
 
   const addPage = (html, opts = {}) => {
     pages.push({ html, cls: opts.cls || "", hard: !!opts.hard, numbered: opts.numbered !== false });
     return pages.length - 1;
   };
-  const addSection = (title, index, sub) => sections.push({ title, index, sub });
 
   const pageHead = (title, sub) =>
     `<header class="pg-head"><h2>${esc(title)}</h2>${sub ? `<p class="pg-sub">${esc(sub)}</p>` : ""}${ornament}</header>`;
@@ -82,8 +80,6 @@
     { cls: "pg-cover", hard: true, numbered: false }
   );
 
-  const contentsIndex = addPage("", { cls: "pg-contents" });
-
   const lyricKeys = Object.keys(P.lyrics || {});
   const hasContent = (ref) => {
     if (ref === "kauma") return !!(P.kauma && P.kauma.pages.length);
@@ -91,10 +87,10 @@
     return lyricKeys.includes(ref) && P.lyrics[ref].lyrics.trim() !== "";
   };
 
-  // The first page carries the large heading, so it holds one item fewer.
-  const orderChunks = [P.order.slice(0, ORDER_PER_PAGE - 1), ...chunk(P.order.slice(ORDER_PER_PAGE - 1), ORDER_PER_PAGE)];
-  const orderPageIdx = orderChunks.map((_, i) => addPage("", { cls: "pg-order" }));
-  addSection("Order of Service", orderPageIdx[0]);
+  // The first page carries the large heading, so it takes the smaller half.
+  const split = P.order.length > ORDER_ONE_PAGE ? Math.floor(P.order.length / 2) : P.order.length;
+  const orderChunks = [P.order.slice(0, split), P.order.slice(split)].filter((c) => c.length);
+  const orderPageIdx = orderChunks.map(() => addPage("", { cls: "pg-order" }));
 
   P.order.forEach((o) => {
     if (!o.ref || !hasContent(o.ref) || refPage[o.ref] !== undefined) return;
@@ -117,7 +113,6 @@
         );
         if (i === 0) refPage.kauma = idx;
       });
-      addSection(`${k.title} – ${k.subtitle}`, refPage.kauma);
       return;
     }
 
@@ -139,13 +134,16 @@
         );
         if (i === 0) refPage.streetPlay = idx;
       });
-      addSection(sp.title, refPage.streetPlay, sp.by);
       return;
     }
 
     const l = P.lyrics[o.ref];
-    const title = l.title || o.item;
-    const sub = l.title && l.title !== o.item ? `${o.item} · ${o.by}` : o.by;
+    // "Carol – Gloria in D major" becomes heading "Gloria in D major" with "Carol" beneath it.
+    const dash = o.item.indexOf(" – ");
+    const label = dash > 0 ? o.item.slice(0, dash) : "";
+    const name = dash > 0 ? o.item.slice(dash + 3) : o.item;
+    const title = l.title || name;
+    const sub = [title === name ? label : o.item, o.by].filter(Boolean).join(" · ");
     l.lyrics
       .trim()
       .split(/^\s*---\s*$/m)
@@ -157,28 +155,7 @@
         );
         if (i === 0) refPage[o.ref] = idx;
       });
-    addSection(title, refPage[o.ref], l.title && l.title !== o.item ? o.item : "");
   });
-
-  if (P.choir) {
-    const c = P.choir;
-    const nameList = (names) => names.map((n) => `<span>${esc(n)}</span>`).join(" ");
-    const voicesIdx = addPage(
-      `${pageHead(c.title)}
-       <div class="credits">${c.voices
-         .map((v) => `<section><h3>${esc(v.part)}</h3><p class="names">${nameList(v.names)}</p></section>`)
-         .join("")}</div>`,
-      { cls: "pg-credits" }
-    );
-    addPage(
-      `${pageHead(c.rolesTitle)}
-       <div class="credits roles">${c.roles
-         .map((r) => `<section><h3>${esc(r.role)}</h3><p class="names">${nameList(r.names)}</p></section>`)
-         .join("")}</div>`,
-      { cls: "pg-credits" }
-    );
-    addSection("Choir Credits", voicesIdx);
-  }
 
   // Back cover must land on a left-hand page in two-page view.
   if ((pages.length + 1) % 2 !== 0) {
@@ -191,28 +168,18 @@
     );
   }
 
-  const last = P.order[P.order.length - 1];
   addPage(
     `<div class="cover-inner back">
       <p class="cover-script big">Feliz Navidad</p>
       <p class="back-wish">Wishing you and your family a blessed Christmas and a joyful New Year</p>
       ${ornament}
-      <p class="back-invite">Please join us for the<br><strong>${esc(last.item)}</strong></p>
+      ${P.backInvite ? `<p class="back-invite">Please join us for the<br><strong>${esc(P.backInvite)}</strong></p>` : ""}
       <p class="cover-church">${esc(P.church)}</p>
     </div>`,
     { cls: "pg-cover pg-back", hard: true, numbered: false }
   );
 
   // ---- Fill pages that depend on page numbers --------------------------------
-
-  const KINDS = [
-    ["music", "Music", /carol|hymn|silent night|feliz/i],
-    ["word", "Word", /reading|message|address/i],
-    ["prayer", "Prayer", /prayer|benediction|kauma|procession|offertory/i],
-    ["show", "Programme", /programme|play|santa/i],
-  ];
-  const kindOf = (o) => (KINDS.find(([, , re]) => re.test(o.item)) || ["other"])[0];
-  const legend = `<p class="legend">${KINDS.map(([k, label]) => `<span class="k-${k}">${label}</span>`).join("")}</p>`;
 
   let n = 0;
   orderChunks.forEach((items, ci) => {
@@ -223,29 +190,14 @@
           o.ref && refPage[o.ref] !== undefined
             ? `<button class="jump" data-page="${refPage[o.ref]}" aria-label="Go to page ${refPage[o.ref]}">p.${refPage[o.ref]}</button>`
             : "";
-        return `<li class="k-${kindOf(o)}"><span class="no">${n}</span><span class="it">${esc(o.item)}<small>${esc(
-          o.by
-        )}</small></span>${jump}</li>`;
+        const by = o.by ? `<small>${esc(o.by)}</small>` : "";
+        return `<li><span class="no">${n}</span><span class="it"><span>${esc(o.item)}</span>${by}</span>${jump}</li>`;
       })
       .join("");
-    const head = ci === 0 ? pageHead("Order of Service") + legend : '<p class="pg-running">Order of Service (contd.)</p>';
+    const head = ci === 0 ? pageHead("Order of Service") : '<p class="pg-running">Order of Service (contd.)</p>';
     pages[orderPageIdx[ci]].html = `${head}<ol class="order">${rows}</ol>`;
   });
 
-  pages[contentsIndex].html = `${pageHead("Contents")}
-    <ul class="toc">${sections
-      .map(
-        (s) => `<li><button data-page="${s.index}"><span class="toc-t">${esc(s.title)}${
-          s.sub ? `<small>${esc(s.sub)}</small>` : ""
-        }</span><span class="toc-dots"></span><span class="toc-n">${s.index}</span></button></li>`
-      )
-      .join("")}</ul>
-    <div class="toc-foot">
-      ${ornament}
-      <p class="toc-theme-label">Theme</p>
-      <p class="toc-theme">${esc(P.theme)}</p>
-      <p class="toc-when">${esc([P.date, P.time].join(" · "))}</p>
-    </div>`;
 
   // ---- Render & init flip book ----------------------------------------------
 
@@ -276,14 +228,50 @@
   });
   flip.loadFromHTML(bookEl.querySelectorAll(".page"));
 
+  // The flip library rewrites each page's inline style, so per-page settings go on the inner box.
+  const pageInners = [...bookEl.querySelectorAll(".page > .page-inner")];
+
+  // Shrink text just enough that a page fits without scrolling, measured off-screen at the
+  // current page size (line wrapping varies with width). The order of service shares one scale
+  // across its pages; each lyrics page gets its own, down to 85%. Lyrics too long even at 85%
+  // should be split with a "---" line in content.js.
+  const fitPages = () => {
+    const { pageWidth, height } = flip.getRender().getRect();
+    if (!pageWidth || !height) return;
+    const probe = document.createElement("div");
+    probe.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pageWidth}px;height:${height}px`;
+    probe.style.setProperty("--fs", bookEl.style.getPropertyValue("--fs"));
+    document.body.append(probe);
+    const fit = (i, prop, scale, min) => {
+      probe.className = `page ${pages[i].cls}`;
+      probe.innerHTML = `<div class="page-inner">${pages[i].html}</div>`;
+      const inner = probe.firstChild;
+      for (; scale > min; scale = Math.round((scale - 0.02) * 100) / 100) {
+        inner.style.setProperty(prop, scale);
+        if (inner.scrollHeight <= inner.clientHeight) break;
+      }
+      return scale;
+    };
+    let orderScale = 1;
+    orderPageIdx.forEach((i) => (orderScale = fit(i, "--order-scale", orderScale, 0.7)));
+    bookEl.style.setProperty("--order-scale", orderScale);
+    pages.forEach((p, i) => {
+      if (p.cls === "pg-lyrics") pageInners[i].style.setProperty("--lyric-scale", fit(i, "--lyric-scale", 1, 0.85));
+    });
+    probe.remove();
+  };
+
   const scaleText = () => {
     const w = flip.getRender().getRect().pageWidth;
     bookEl.style.setProperty("--fs", `${(w / 24).toFixed(2)}px`);
+    fitPages();
   };
 
   flip.on("changeOrientation", () => requestAnimationFrame(scaleText));
   window.addEventListener("resize", () => requestAnimationFrame(scaleText));
   scaleText();
+
+  if (document.fonts) document.fonts.ready.then(fitPages);
 
   bookEl.addEventListener("click", (e) => {
     const t = e.target.closest("[data-page]");
@@ -291,7 +279,7 @@
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.target.closest("input, textarea")) return;
+    if (e.target.closest("input, textarea") || !creditsView.hidden) return;
     const k = e.key;
     if (k === "ArrowRight" || k === "PageDown") flip.flipNext();
     else if (k === "ArrowLeft" || k === "PageUp") flip.flipPrev();
@@ -348,4 +336,62 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeReader();
   });
+
+  // ---- Credits page (header button) -------------------------------------------
+
+  const creditsView = document.getElementById("credits");
+  const C = P.credits || { sections: [] };
+  const names = (list) => `<p class="names">${list.map((x) => `<span>${esc(x)}</span>`).join(" ")}</p>`;
+  document.getElementById("creditsBody").innerHTML =
+    `<figure class="credits-photo${C.photo ? "" : " empty"}">
+      ${C.photo ? `<img src="${esc(C.photo)}" alt="${esc(C.photoCaption || "Choir photo")}" loading="lazy">` : '<span aria-hidden="true">Choir photo</span>'}
+      ${C.photoCaption ? `<figcaption>${esc(C.photoCaption)}</figcaption>` : ""}
+    </figure>` +
+    C.sections
+      .map(
+        (sec) => `<section class="credit-group">
+          <h2>${esc(sec.title)}</h2>
+          <dl class="credit-list">${sec.groups
+            .map((g, i, all) => {
+              // Long lists (e.g. voice parts) span the full width on wide screens, and so does
+              // anything that follows one, so a short part like Alto doesn't sit alone in a column.
+              g.wide = g.names.length > 3 || (i > 0 && all[i - 1].wide);
+              return g;
+            })
+            .map((g) => `<div class="credit-role${g.wide ? " wide" : ""}">${g.role ? `<dt>${esc(g.role)}</dt>` : ""}<dd>${names(g.names)}</dd></div>`)
+            .join("")}</dl>
+        </section>`
+      )
+      .join("");
+
+  let creditsOpener = null;
+  const setCredits = (on) => {
+    creditsView.hidden = !on;
+    document.body.classList.toggle("credits-open", on);
+    if (on) {
+      creditsView.scrollTop = 0;
+      document.getElementById("closeCredits").focus();
+    } else if (creditsOpener) creditsOpener.focus();
+  };
+  const openCredits = (e) => {
+    if (!creditsView.hidden) return;
+    creditsOpener = e && e.currentTarget;
+    if (location.hash !== "#credits") history.pushState({ credits: true }, "", "#credits");
+    setCredits(true);
+  };
+  const closeCredits = () => {
+    if (creditsView.hidden) return;
+    if (history.state && history.state.credits) history.back();
+    else {
+      history.replaceState(null, "", location.pathname + location.search);
+      setCredits(false);
+    }
+  };
+  document.querySelectorAll("[data-open-credits]").forEach((el) => el.addEventListener("click", openCredits));
+  document.getElementById("closeCredits").addEventListener("click", closeCredits);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeCredits();
+  });
+  window.addEventListener("popstate", () => setCredits(location.hash === "#credits"));
+  if (location.hash === "#credits") setCredits(true);
 })();
