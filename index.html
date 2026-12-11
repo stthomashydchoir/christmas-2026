@@ -22,7 +22,7 @@
         <span class="brand-place" id="brandPlace"></span>
       </span>
     </a>
-    <button class="header-cta" type="button" data-open-reader>Read Programme</button>
+    <button class="header-link" type="button" data-open-credits>Credits</button>
   </header>
 
   <section class="hero" id="top">
@@ -43,21 +43,28 @@
         <cite data-field="verse.ref"></cite>
       </blockquote>
       <div class="hero-actions">
-        <button class="btn btn-gold" type="button" data-open-reader>Read the Programme Book</button>
-        <a class="btn btn-ghost" href="#book">Browse below</a>
+        <button class="btn btn-gold" type="button" data-open-reader>Open Programme</button>
       </div>
     </div>
     <a class="scroll-cue" href="#book" aria-label="Scroll to the programme book"></a>
   </section>
 
   <main class="book-section" id="book">
-    <button class="btn btn-gold book-open" type="button" data-open-reader>&#x26F6; Read in Full Screen</button>
+    <button class="btn btn-gold book-open" type="button" data-open-reader>&#x26F6; Full Screen</button>
     <div class="book-stage">
       <div class="book" id="flipbook"></div>
     </div>
 
     <button class="reader-close" id="closeReader" type="button" aria-label="Close full screen">&#x2715;</button>
   </main>
+
+  <section class="credits-view" id="credits" role="dialog" aria-modal="true" aria-labelledby="creditsTitle" hidden>
+    <header class="credits-bar">
+      <h1 id="creditsTitle">Credits</h1>
+      <button class="credits-close" id="closeCredits" type="button" aria-label="Close credits">&#x2715;</button>
+    </header>
+    <div class="credits-body" id="creditsBody"></div>
+  </section>
 
   <footer class="site-footer">
     <p data-field="church"></p>
