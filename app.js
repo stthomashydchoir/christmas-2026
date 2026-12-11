@@ -202,11 +202,13 @@
   // ---- Render & init flip book ----------------------------------------------
 
   const bookEl = document.getElementById("flipbook");
+  const indexPage = orderPageIdx[0] ?? 1;
   bookEl.innerHTML = pages
     .map(
       (p, i) => `<div class="page ${p.cls}" ${p.hard ? 'data-density="hard"' : ""}>
         <div class="page-inner">${p.html}</div>
         ${p.numbered ? `<span class="page-num">${i}</span>` : ""}
+        ${p.numbered && p.cls !== "pg-order" ? `<button class="page-index" type="button" data-page="${indexPage}" aria-label="Go to Order of Service">Index</button>` : ""}
       </div>`
     )
     .join("");
@@ -279,7 +281,7 @@
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.target.closest("input, textarea") || !creditsView.hidden) return;
+    if (e.target.closest("input, textarea") || !creditsView.hidden || !achensView.hidden) return;
     const k = e.key;
     if (k === "ArrowRight" || k === "PageDown") flip.flipNext();
     else if (k === "ArrowLeft" || k === "PageUp") flip.flipPrev();
@@ -337,7 +339,22 @@
     if (e.key === "Escape") closeReader();
   });
 
-  // ---- Credits page (header button) -------------------------------------------
+  // ---- Header overlay pages (Achens & Credits) -------------------------------
+
+  const achensView = document.getElementById("achens");
+  const A = P.achens || [];
+  document.getElementById("achensBody").innerHTML = `<div class="achens-list">${A.map(
+    (a) => `<article class="achen-item">
+      <div class="achen-photo${a.photo ? "" : " empty"}">
+        ${a.photo ? `<img src="${esc(a.photo)}" alt="${esc(a.name)}" loading="lazy">` : '<span aria-hidden="true">Photo</span>'}
+      </div>
+      <div class="achen-info">
+        <h2 class="achen-name">${esc(a.name)}</h2>
+        ${a.role ? `<p class="achen-role">${esc(a.role)}</p>` : ""}
+        <div class="achen-bio${a.bio && a.bio.trim() ? "" : " empty"}">${a.bio && a.bio.trim() ? stanzasHtml(a.bio) : "<p>Brief description</p>"}</div>
+      </div>
+    </article>`
+  ).join("")}</div>`;
 
   const creditsView = document.getElementById("credits");
   const C = P.credits || { sections: [] };
@@ -364,34 +381,42 @@
       )
       .join("");
 
-  let creditsOpener = null;
-  const setCredits = (on) => {
-    creditsView.hidden = !on;
-    document.body.classList.toggle("credits-open", on);
-    if (on) {
-      creditsView.scrollTop = 0;
-      document.getElementById("closeCredits").focus();
-    } else if (creditsOpener) creditsOpener.focus();
+  const syncOverlayLock = () =>
+    document.body.classList.toggle("credits-open", !creditsView.hidden || !achensView.hidden);
+
+  const wireOverlay = (view, closeBtnId, openSelector, hash, stateKey) => {
+    let opener = null;
+    const setOpen = (on) => {
+      view.hidden = !on;
+      syncOverlayLock();
+      if (on) {
+        view.scrollTop = 0;
+        document.getElementById(closeBtnId).focus();
+      } else if (opener) opener.focus();
+    };
+    const open = (e) => {
+      if (!view.hidden) return;
+      opener = e && e.currentTarget;
+      if (location.hash !== hash) history.pushState({ [stateKey]: true }, "", hash);
+      setOpen(true);
+    };
+    const close = () => {
+      if (view.hidden) return;
+      if (history.state && history.state[stateKey]) history.back();
+      else {
+        history.replaceState(null, "", location.pathname + location.search);
+        setOpen(false);
+      }
+    };
+    document.querySelectorAll(openSelector).forEach((el) => el.addEventListener("click", open));
+    document.getElementById(closeBtnId).addEventListener("click", close);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") close();
+    });
+    window.addEventListener("popstate", () => setOpen(location.hash === hash));
+    if (location.hash === hash) setOpen(true);
   };
-  const openCredits = (e) => {
-    if (!creditsView.hidden) return;
-    creditsOpener = e && e.currentTarget;
-    if (location.hash !== "#credits") history.pushState({ credits: true }, "", "#credits");
-    setCredits(true);
-  };
-  const closeCredits = () => {
-    if (creditsView.hidden) return;
-    if (history.state && history.state.credits) history.back();
-    else {
-      history.replaceState(null, "", location.pathname + location.search);
-      setCredits(false);
-    }
-  };
-  document.querySelectorAll("[data-open-credits]").forEach((el) => el.addEventListener("click", openCredits));
-  document.getElementById("closeCredits").addEventListener("click", closeCredits);
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeCredits();
-  });
-  window.addEventListener("popstate", () => setCredits(location.hash === "#credits"));
-  if (location.hash === "#credits") setCredits(true);
+
+  wireOverlay(achensView, "closeAchens", "[data-open-achens]", "#achens", "achens");
+  wireOverlay(creditsView, "closeCredits", "[data-open-credits]", "#credits", "credits");
 })();

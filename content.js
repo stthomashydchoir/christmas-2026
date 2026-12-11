@@ -343,6 +343,24 @@ Jesus, Lord, at Thy birth.`,
     },
   },
 
+  // Shown on the Achens page (header button), not in the book.
+  achens: [
+    {
+      name: "Rev. Dr. T. Johnson",
+      role: "Parish President · Presidential Address",
+      // Put the photo in assets/ (e.g. assets/achen-1.jpg) and set its path here. Empty shows a placeholder.
+      photo: "",
+      bio: "", // Brief description (plain text; blank lines start a new paragraph)
+    },
+    {
+      name: "Rev. Fr. Cyril Varghese",
+      role: "Vicar, St. Mary's Orthodox Syrian Church · Christmas Message",
+      // Put the photo in assets/ (e.g. assets/achen-2.jpg) and set its path here. Empty shows a placeholder.
+      photo: "",
+      bio: "", // Brief description (plain text; blank lines start a new paragraph)
+    },
+  ],
+
   // Shown on the Credits page (header button), not in the book. Add, remove or rename freely.
   credits: {
     // Put the photo in assets/ (e.g. assets/choir.jpg) and set its path here. Empty shows a placeholder.
