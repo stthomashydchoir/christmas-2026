@@ -32,8 +32,8 @@ window.PROGRAM = {
     { item: "Carol – Vellicheru muthukal minnum", by: "Parish Choir", ref: "carol3" },
     { item: "Presidential Address", by: "Rev. Dr. T. Johnson" },
     { item: "2nd Bible Reading – John 1:1-5", by: "Mrs. Vincy Shaji" },
-    { item: "Carol – Pulkootil Pookaalam", by: "Sevika Sangham" },
-    { item: "Carol – Shanta Rathri Sundara Rathri", by: "Senior Citizens" },
+    { item: "Carol – Pulkootil Pookaalam", by: "Sevika Sangham", ref: "pulkootilPookaalam" },
+    { item: "Carol – Shanta Rathri Sundara Rathri", by: "Senior Citizens", ref: "shantaRathri" },
     { item: "3rd Bible Reading – Luke 2:10-14", by: "Ms. Sneha Johnson" },
     { item: "Carol – Thaarangal Nirayaayi", by: "Parish Choir", ref: "carol4" },
     { item: "Carol – Carol of the Bells", by: "Parish Choir", ref: "carol5" },
@@ -41,7 +41,7 @@ window.PROGRAM = {
     { item: "Christmas Message", by: "Rev. Fr. Cyril Varghese" },
     { item: "Carol – Divi Nundi Bhuviki (Telugu)", by: "Parish Choir", ref: "carol6" },
     { item: "Offertory – Kraisthavare Vandanaykunarin", ref: "offertory" },
-    { item: "Carol – Masiha aaya hai", by: "Young Families" },
+    { item: "Carol – Masiha aaya hai", by: "Young Families", ref: "masihaAayaHai" },
     { item: "Carol – Rakillikal kooki melle", by: "Parish Choir", ref: "carol7" },
     { item: "Carol – O thou that tellest", by: "Parish Choir", ref: "carol8" },
     { item: "Santa Claus", by: "D2D Carol Team" },
@@ -84,7 +84,40 @@ window.PROGRAM = {
   },
 
   lyrics: {
-    openingHymn: { title: "Vishwasikale Va!", lyrics: "" },
+    openingHymn: {
+      title: "Vishwasikale Va!",
+      lyrics: `
+Vishwasikale Vaa
+Thushta Maanasarai
+Vanniduka Vaa, Ningal
+Bethlahemil
+Vaa Vannu Kaanmin
+Thrivishtapa Raajan
+
+Ha Vegam Vannu Paadin
+Ha Vegam Vannu Vazhthin
+Vaa Vegam Vannu Vaazhthin
+Karthave
+---
+Devadi Ma Devan
+Shree Yeshu Karthaavu
+Ee Loke Vannudichu
+Kanyakayil
+Rajaadhi Raajan
+Srushtiyalla Jaathan
+
+Ee Bhoomiyil Jaathan
+Prabha Erum Raajan
+Eesho Thampuranu
+Sthothram Paadin
+Paril Ullore
+Vandanam Karettin
+
+Malakhamarodu
+Melam Koodi Paadin
+Swarlokha Nivasikale Paadin
+Mahonnathathil Daivathinu Sthothram`,
+    },
     carol1: {
       title: "",
       lyrics: `
@@ -156,6 +189,49 @@ Cheraam Cheraam
 Aniyaniyaayi
 Lokathin Raajaave
 Onnaai Varavelkkaam`,
+    },
+    pulkootilPookaalam: {
+      title: "Pulkootil Pookaalam",
+      lyrics: `
+Doore doore dooreya vaanil
+Thaarakam kanthurannu
+Mele raavil venprabhayode
+Gaayakar aagatharaay
+Ha ha ha ha hallelujah
+Ha ga ha ha hallelujah
+Haa le luuu ya
+
+Sehathin sunuvaay naadhan
+paaride vannu pirannu
+poo paithalin punchiriyil
+sneham poothulanju
+
+Onnaamanaay namme maattaan
+Randaam aadam vannu pirannu
+Bethlaheil pulkkudathil
+Daivam boojathanaay`,
+    },
+    shantaRathri: {
+      title: "Shaantha Raathri, Sundhara Raathri",
+      lyrics: `
+Shaantha Raathri, Sundhara Raathri
+Thaaram Theliyum Raathri
+Dheva Geetham, Muzhangum Raathri
+Daiva Soonuvin Raathri
+
+Raathri Shobhitha Raathriyil
+Lokam Urangum Velayil
+Aadukal Maadukal Goshaalayil
+Modhamode Thala Vanangi
+Gabriyelin Vaarthayinnu
+Sathyamaakum raathriyil..
+
+Loka Jeevitha Paathayil
+Thaaram Udhikkum Veedhiyil
+Dhikkukal Thedi Vannidunnu
+Njanikalaam Moovaravar
+Ponnu Moor Kunthirikkam
+Kaazhchaveikkum Raathriyil`,
     },
     carol4: {
       title: "",
@@ -317,8 +393,95 @@ The glory
 The glory of the Lord
 Is risen upon thee`,
     },
-    offertory: { title: "", lyrics: "" },
-    felizNavidad: { title: "", lyrics: "" },
+    offertory: {
+      title: "",
+      lyrics: `
+Christhavarae, vandanekkunarin
+Kristhu kannyajaatham cheytha naalil
+Bhaagyoadaye athbhuthamee sneham
+Agocharamallo ithin marmmam
+Vaane doothanmaar padi ithaadyam
+Manushyavathaaram ghoashichivar
+
+Kaaval kaakkum idayarum kaettu
+Daivadootha swaram, bhayam vaenda
+Nalla varttha kondu varunu njan
+Ellavarkkumulloaru rakshakan
+Innu janichu daiva vaagdattham
+Onnupolum pizhaykka nishchayam
+
+Doothaganam akasham muzhakki
+Geetham paadi aartthu unnathatthil
+Daivatthinu mahathwam bhoomiyil
+Daivaprasadamullorkku saamam
+Veendeduppin sneham doothanmaarkkum
+Pandae ashcharyam geethavumathu
+---
+Aattidayar oadi Bethlaeminu
+Kuttiyaai pultthozhutthil kandavar
+Rakshakane ammayodu koode
+Sookshmam dootha vaakyam ennarinju
+Saakshichengum athbhutha kaazhchaye
+Ghoshichoraadyam Yeshuve ivar
+
+Christmas modam aattidayareppol
+Prasthaavikkaam sthothra swaratthode
+Nashtam theerkkum ee shishuvine naam
+Thotti thottu kroosholam noakki kaan
+Nishtayode pinchelka krupayaal
+Nashta swargam veendum praapippolam
+
+Geetham paadam rakshayin moadatthaal
+Doothar madhye nilkkaam jayam kondu
+Innu pirannavante mahathwam
+Minnunnundallo nammude chuttum
+Nithyam paadum rakshapettoar sthuthi
+Nithyanaam swargeeya rajavinu`,
+    },
+    masihaAayaHai: {
+      title: "Masiha Aaya Hai",
+      lyrics: `
+Masiha aaya hai
+Jag me khushiyaa laaya hai
+Saare jahaan me aaj
+Ye paigaam aaya hai (2)
+Masiha aaya hai jag mein khushiyaa laya hai
+
+Bibi mariyam usey sulaane
+Meethi lori gaati hai
+Bade pyaar se usey sulaane
+Kaandho pe sehlaati hai (2)
+Masih ka raaj aaya hai
+Taare ne batlaya hai (2)
+Kyaa ?
+---
+Thokar maaro soot boot ko
+Pehle dil ko saaf karo
+Jo bhi hoga dushman apna
+Pehle usko maaf karo (2)
+Masih ka raaj aaya hai
+Taare ne batlaya hai (2)
+Kyaa ?
+
+Nammude santhoshathal yeshuvin piravi lokam ariyatte
+Oro veettilum hridayangalilum unniyeshu janikkyatte
+Masih ka raaj aaya hai
+Taare ne batlaya hai (2)
+Kyaa ?`,
+    },
+    felizNavidad: {
+      title: "Feliz Navidad",
+      lyrics: `
+Feliz Navidad
+Feliz Navidad
+Feliz Navidad
+Próspero año y felicidad
+
+I wanna wish you a merry Christmas
+I wanna wish you a merry Christmas
+I wanna wish you a merry Christmas
+From the bottom of my heart`,
+    },
     silentNight: {
       title: "Silent Night",
       lyrics: `
@@ -335,13 +498,20 @@ Glories stream from heaven afar,
 Heavenly hosts sing Alleluia!
 Christ the Saviour is born,
 Christ the Saviour is born!
-
+---
 Silent night, holy night,
 Son of God, love's pure light;
 Radiant beams from Thy holy face
 With the dawn of redeeming grace,
 Jesus, Lord, at Thy birth,
-Jesus, Lord, at Thy birth.`,
+Jesus, Lord, at Thy birth.
+
+Silent Night! Holy Night!
+Wondrous star, lend thy light;
+With the angels let us sing
+Alleluia to our King:
+“Christ the Saviour is born!
+Christ the Saviour is born.”`,
     },
   },
 
@@ -351,14 +521,16 @@ Jesus, Lord, at Thy birth.`,
       name: "Rev. Dr. T. Johnson",
       role: "Parish President · Presidential Address",
       // Put the photo in assets/ (e.g. assets/achen-1.jpg) and set its path here. Empty shows a placeholder.
-      photo: "",
-      bio: "", // Brief description (plain text; blank lines start a new paragraph)
+      photo: "assets/achen-johnson.jpg",
+      bio: `Christmas Greetings
+
+Christmas reminds us that God’s greatest gift to humanity is His Son, Jesus Christ. The birth of Christ brings hope to the hopeless, light to those in darkness, and peace to a troubled world. As we celebrate His coming through carols and fellowship, may we also become messengers of His love and bearers of His light. May the joy of Christmas renew our faith, strengthen our relationships, and inspire us to share His love with everyone.`, // Brief description (plain text; blank lines start a new paragraph)
     },
     {
       name: "Rev. Fr. Cyril Varghese",
       role: "Vicar, St. Mary's Orthodox Syrian Church · Christmas Message",
       // Put the photo in assets/ (e.g. assets/achen-2.jpg) and set its path here. Empty shows a placeholder.
-      photo: "",
+      photo: "assets/achen-cyril.jpeg",
       bio: "", // Brief description (plain text; blank lines start a new paragraph)
     },
   ],
