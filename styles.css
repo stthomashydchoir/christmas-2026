@@ -393,6 +393,10 @@ button.btn {
     gap: 0.5rem;
     white-space: normal;
   }
+
+  .swipe-hint:not(.index-button-hint) {
+    bottom: 0.35rem;
+  }
 }
 
 .swipe-motion {
