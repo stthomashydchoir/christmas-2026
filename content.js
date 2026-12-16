@@ -19,7 +19,7 @@ window.PROGRAM = {
   },
 
   // `ref` links an item to its pages in the book (lyrics, liturgy, street play). `by` is optional.
-  // Up to 12 items fit on one page; longer lists are split across two pages.
+  // Up to 9 items per page; longer lists automatically span multiple pages.
   order: [
     { item: "Silent Procession", by: "Choir and Clergy" },
     { item: "Opening Hymn – Vishwasikale Va!", ref: "openingHymn" },

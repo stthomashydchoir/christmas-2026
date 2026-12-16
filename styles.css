@@ -782,6 +782,11 @@ body.reading .reader-close {
 
 /* Order of service: a numbered timeline. app.js sets --order-scale so it fits on its pages. */
 
+.pg-order .page-inner {
+  display: flex;
+  flex-direction: column;
+}
+
 .order {
   --dot: linear-gradient(135deg, var(--plum), #2e2a6e);
   position: relative;
@@ -789,6 +794,13 @@ body.reading .reader-close {
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.order.order-full {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .order::before {
@@ -1526,6 +1538,21 @@ body.credits-open {
   font-size: 1.3rem;
   color: var(--gold);
   margin-top: 0.4rem !important;
+}
+
+.copyright-band {
+  text-align: center;
+  padding: 0.85rem 1rem max(0.85rem, env(safe-area-inset-bottom));
+  background: rgba(10, 13, 38, 0.7);
+  border-top: 1px solid rgba(201, 152, 64, 0.22);
+  color: #8c83a8;
+  font-family: var(--body);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.copyright-band p {
+  margin: 0;
 }
 
 /* Portrait phones: still portrait artwork instead of the landscape video. Keep in sync with app.js. */

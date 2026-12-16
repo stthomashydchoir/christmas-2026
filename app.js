@@ -2,8 +2,8 @@
   "use strict";
 
   const P = window.PROGRAM;
-  // Up to this many items share one page; longer orders split evenly across two.
-  const ORDER_ONE_PAGE = 12;
+  // Maximum number of Order of Service items shown on each index page.
+  const ORDER_PER_PAGE = 9;
 
   const esc = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -87,9 +87,14 @@
     return lyricKeys.includes(ref) && P.lyrics[ref].lyrics.trim() !== "";
   };
 
-  // The first page carries the large heading, so it takes the smaller half.
-  const split = P.order.length > ORDER_ONE_PAGE ? Math.floor(P.order.length / 2) : P.order.length;
-  const orderChunks = [P.order.slice(0, split), P.order.slice(split)].filter((c) => c.length);
+  const orderChunks = [];
+  for (let i = 0; i < P.order.length; i += ORDER_PER_PAGE) {
+    orderChunks.push(P.order.slice(i, i + ORDER_PER_PAGE));
+  }
+  // Avoid a single-item orphan on the last index page by folding it into the previous page.
+  if (orderChunks.length > 1 && orderChunks[orderChunks.length - 1].length === 1) {
+    orderChunks[orderChunks.length - 2].push(...orderChunks.pop());
+  }
   const orderPageIdx = orderChunks.map(() => addPage("", { cls: "pg-order" }));
 
   P.order.forEach((o) => {
@@ -195,7 +200,8 @@
       })
       .join("");
     const head = ci === 0 ? pageHead("Order of Service") : '<p class="pg-running">Order of Service (contd.)</p>';
-    pages[orderPageIdx[ci]].html = `${head}<ol class="order">${rows}</ol>`;
+    const cls = items.length >= ORDER_PER_PAGE ? "order order-full" : "order";
+    pages[orderPageIdx[ci]].html = `${head}<ol class="${cls}">${rows}</ol>`;
   });
 
 
@@ -398,7 +404,7 @@
       <div class="achen-info">
         <h2 class="achen-name">${esc(a.name)}</h2>
         ${a.role ? `<p class="achen-role">${esc(a.role)}</p>` : ""}
-        <div class="achen-bio${a.bio && a.bio.trim() ? "" : " empty"}">${a.bio && a.bio.trim() ? stanzasHtml(a.bio) : "<p>Brief description</p>"}</div>
+        ${a.bio && a.bio.trim() ? `<div class="achen-bio">${stanzasHtml(a.bio)}</div>` : ""}
       </div>
     </article>`
   ).join("")}</div>`;
