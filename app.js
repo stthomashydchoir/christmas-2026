@@ -383,7 +383,15 @@
     }
   });
   const onFullscreenChange = () => {
-    if (!document.fullscreenElement && !document.webkitFullscreenElement) closeReader();
+    // On mobile, an edge-swipe back gesture exits browser fullscreen; keep the reader overlay open
+    // so swiping pages never closes the booklet. Desktop still closes on Esc via fullscreenchange.
+    if (
+      !document.fullscreenElement &&
+      !document.webkitFullscreenElement &&
+      window.matchMedia("(pointer: fine)").matches
+    ) {
+      closeReader();
+    }
   };
   document.addEventListener("fullscreenchange", onFullscreenChange);
   document.addEventListener("webkitfullscreenchange", onFullscreenChange);
