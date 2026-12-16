@@ -514,7 +514,6 @@ button.btn {
 
 body.reading {
   overflow: hidden;
-  overscroll-behavior: none;
 }
 
 body.reading .book-section {
@@ -522,7 +521,6 @@ body.reading .book-section {
   inset: 0;
   z-index: 1000;
   min-height: 0;
-  overscroll-behavior: none;
   padding: max(0.3rem, env(safe-area-inset-top)) 0.25rem max(0.3rem, env(safe-area-inset-bottom));
 }
 
