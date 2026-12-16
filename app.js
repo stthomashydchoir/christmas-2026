@@ -379,8 +379,7 @@
   );
   window.addEventListener("popstate", () => {
     if (document.body.classList.contains("reading")) {
-      setReading(false);
-      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      history.pushState({ reader: true }, "");
     }
   });
   const onFullscreenChange = () => {
