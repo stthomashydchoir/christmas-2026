@@ -828,14 +828,51 @@ body.reading .reader-close {
 }
 
 .order-link {
-  display: flex;
+  flex: none;
+  display: inline-flex;
   align-items: center;
-  gap: 0.6em;
-  flex: 1;
-  min-width: 0;
-  color: inherit;
+  gap: 0.25em;
+  padding: 0.26em 0.65em;
+  border: 1px solid rgba(201, 152, 64, 0.85);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(243, 199, 107, 0.28), rgba(240, 138, 60, 0.18));
+  color: var(--plum);
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 0.68em;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+  white-space: nowrap;
   text-decoration: none;
+  box-shadow: 0 1px 3px rgba(75, 42, 107, 0.12);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
   cursor: pointer;
+}
+
+.order-link {
+  position: relative;
+}
+
+.order-link svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+}
+
+/* Invisible enlarged tap area so the small pill still meets the ~44px touch target guideline. */
+.order-link::after {
+  content: "";
+  position: absolute;
+  inset: -14px -8px;
+}
+
+.order-link:hover,
+.order-link:focus-visible {
+  background: var(--plum);
+  color: var(--gold-soft);
+  border-color: var(--plum);
+  transform: translateY(-1px);
+  outline: none;
 }
 
 .order li:nth-child(even) .it {

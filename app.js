@@ -194,7 +194,7 @@
         const target = o.ref && refPage[o.ref] !== undefined ? refPage[o.ref] : null;
         const by = o.by ? `<small>${esc(o.by)}</small>` : "";
         if (target !== null) {
-          return `<li><a class="order-link" href="#page-${target}" data-page="${target}" aria-label="${esc(o.item)}, go to page ${target}"><span class="no">${n}</span><span class="it"><span>${esc(o.item)}</span>${by}</span></a></li>`;
+          return `<li><span class="no">${n}</span><span class="it"><span>${esc(o.item)}</span>${by}</span><a class="order-link" href="#page-${target}" data-page="${target}" aria-label="${esc(o.item)}, go to lyrics"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="18" cy="16" r="3" fill="currentColor"/></svg>Lyrics</a></li>`;
         }
         return `<li><span class="no">${n}</span><span class="it"><span>${esc(o.item)}</span>${by}</span></li>`;
       })
