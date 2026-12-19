@@ -254,6 +254,7 @@ body {
 .btn {
   display: inline-block;
   padding: 0.9rem 1.8rem;
+  border: 0;
   border-radius: 999px;
   font-family: var(--head);
   font-weight: 700;
@@ -264,7 +265,6 @@ body {
 }
 
 button.btn {
-  border: 0;
   cursor: pointer;
 }
 
@@ -276,15 +276,22 @@ button.btn {
 }
 
 .btn-gold {
-  color: var(--night);
-  background: linear-gradient(135deg, var(--gold-soft), var(--gold) 50%, var(--sunset));
-  box-shadow: 0 6px 24px rgba(240, 138, 60, 0.45);
+  color: var(--gold-soft);
+  background: rgba(20, 26, 68, 0.42);
+  border: 1.5px solid rgba(243, 199, 107, 0.78);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
 .btn-gold:hover,
 .btn-gold:focus-visible {
   transform: translateY(-2px);
-  box-shadow: 0 10px 32px rgba(240, 138, 60, 0.65);
+  background: rgba(20, 26, 68, 0.62);
+  border-color: var(--gold);
+  box-shadow: 0 8px 26px rgba(243, 199, 107, 0.28);
+  outline: none;
 }
 
 .scroll-cue {
@@ -330,6 +337,15 @@ button.btn {
     radial-gradient(ellipse at 50% 0%, rgba(75, 42, 107, 0.7), transparent 60%),
     radial-gradient(ellipse at 50% 110%, rgba(240, 138, 60, 0.25), transparent 55%),
     var(--night);
+}
+
+.footer-actions {
+  margin-top: 1.4rem;
+}
+
+.footer-actions .btn {
+  text-transform: none;
+  font-size: 0.9rem;
 }
 
 .book-open {
